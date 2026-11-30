@@ -892,11 +892,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">125</context>
+          <context context-type="linenumber">141</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">272</context>
+          <context context-type="linenumber">283</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/production-credentials-apply.component.html</context>
@@ -935,7 +935,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">231</context>
+          <context context-type="linenumber">242</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/user/user-delete.component.html</context>
@@ -985,7 +985,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">293</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/production-credentials-apply.component.html</context>
@@ -3388,7 +3388,7 @@
         <source>Create</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="gatewayApp.AffiliationSection.DISTINCTION.string" datatype="html">
@@ -3816,15 +3816,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">69</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">76</context>
+          <context context-type="linenumber">90</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">113</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
@@ -4024,14 +4024,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.consortiumLeadName.string" datatype="html">
-        <source>Consortium Lead Name</source>
+        <source>Consortium lead name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.consortiumMember.string" datatype="html">
-        <source>Are you a Consortium Member?</source>
+        <source>Consortium member?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
           <context context-type="linenumber">30</context>
@@ -4041,60 +4041,60 @@
         <source>Yes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.institutionHomepage.string" datatype="html">
-        <source>Institution Homepage</source>
+        <source>Institution homepage</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="apiCredentials.affiliationManager.notes.help.string" datatype="html">
+        <source> Add any additional information you feel may be relevant to your application </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
+          <context context-type="linenumber">128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.notes.string" datatype="html">
-        <source>Note to ORCID staff</source>
+        <source>Notes or comments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">111</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="apiCredentials.affiliationManager.notes.tooltip.string" datatype="html">
-        <source>Use this section to let ORCID staff know of anything else you feel may be relevant.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">116</context>
+          <context context-type="linenumber">125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.organizationName.string" datatype="html">
-        <source>Name of your organization</source>
+        <source>Name of organization</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
           <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.requesterEmail.help.string" datatype="html">
-        <source> We will use this address to correspond with you regarding your request. </source>
+        <source> Used for any correspondence regarding your application </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.requesterEmail.string" datatype="html">
-        <source>Technical Contact / Requester Email address</source>
+        <source>Technical contact / Requester email address</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.submit.string" datatype="html">
-        <source>Request credentials</source>
+        <source>Request Affiliation Manager credentials</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="linenumber">145</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.affiliationManager.title.string" datatype="html">
-        <source> Affiliation Manager production credentials request form </source>
+        <source> Apply for Affiliation Manager credentials </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
           <context context-type="linenumber">4</context>
@@ -4223,7 +4223,7 @@
         <source>Add redirect URI</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">208</context>
+          <context context-type="linenumber">219</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.edit.clientInfo.heading.string" datatype="html">
@@ -4276,28 +4276,42 @@
         <source>Redirect URIs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">203</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.edit.requestChanges.string" datatype="html">
         <source>Request changes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">276</context>
+          <context context-type="linenumber">287</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.edit.secretReset.notice.string" datatype="html">
-        <source>The client secret has been reset. The previous client secret will be discarded in the next 24 hours.</source>
+        <source> The current client secret will be discarded in the next 24 hours </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">191</context>
+          <context context-type="linenumber">164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="apiCredentials.edit.secretReset.notice.withSecret.string" datatype="html">
+        <source> The current client secret <x id="INTERPOLATION" equiv-text="{{ previousClientSecret() }}"/> will be discarded in the next 24 hours </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="apiCredentials.edit.secretReset.title.string" datatype="html">
+        <source> The client secret has been reset </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.edit.slRequestNotice.string" datatype="html">
         <source>It may take up to 24 hours before the client is updated in the Member Portal. Please contact your ORCID engagement lead for more information.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">264</context>
+          <context context-type="linenumber">275</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.edit.title.string" datatype="html">
@@ -4332,7 +4346,7 @@
         <source> The client secret will be shown here once after this client is created. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">199</context>
+          <context context-type="linenumber">210</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.new.title.string" datatype="html">
@@ -4367,7 +4381,7 @@
         <source>Reset client secret</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">185</context>
+          <context context-type="linenumber">204</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/reset-client-secret-dialog.component.html</context>
@@ -4402,11 +4416,25 @@
           <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="apiCredentials.updated.message.string" datatype="html">
+        <source> The client <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ clientName }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> has been successfully updated. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/client-updated-dialog.component.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="apiCredentials.updated.title.string" datatype="html">
+        <source>Client updated</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/client-updated-dialog.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="apiCredentials.validation.invalidRedirectUri.string" datatype="html">
         <source> Enter a valid redirect URI starting with http:// or https:// </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
-          <context context-type="linenumber">239</context>
+          <context context-type="linenumber">250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="apiCredentials.validation.invalidRedirectUris.string" datatype="html">
@@ -4420,7 +4448,7 @@
         <source> Enter a valid URL starting with http:// or https://, for example https://example.org </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/affiliation-manager-credentials-apply.component.html</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/api-credential-edit.component.html</context>
