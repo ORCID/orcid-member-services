@@ -46,14 +46,14 @@ export class Member implements IMember {
   }
 }
 
-// A consortium member belongs to a consortium lead; leads and direct members do not.
+// A consortium member belongs to a consortium lead. A lead can be a member of its own consortium, in which
+// case its parent is itself; a member that is not a lead and has itself as parent is a direct member.
 export function isConsortiumMember(
   member: IMember | null | undefined
 ): member is IMember & { parentSalesforceId: string } {
   return (
     !!member &&
-    !member.isConsortiumLead &&
     !!member.parentSalesforceId &&
-    member.parentSalesforceId !== member.salesforceId
+    (!!member.isConsortiumLead || member.parentSalesforceId !== member.salesforceId)
   )
 }

@@ -218,6 +218,31 @@ describe('AffiliationManagerCredentialsApplyComponent', () => {
     expect(memberService.find).not.toHaveBeenCalledWith('leadId')
   })
 
+  it('should let a consortium lead that is a member of its own consortium apply, with itself as the lead', () => {
+    memberService.find
+      .withArgs('memberId')
+      .and.returnValue(
+        of({
+          salesforceId: 'memberId',
+          parentSalesforceId: 'memberId',
+          isConsortiumLead: true,
+          clientName: 'Mambo No 5',
+        })
+      )
+    createComponent()
+
+    expect(router.navigate).not.toHaveBeenCalled()
+    expect(valueOf('#field_organizationName')).toBe('Mambo No 5')
+    expect(valueOf('#field_consortiumLeadName')).toBe('Mambo No 5')
+  })
+
+  it('should send a consortium lead outside its own consortium back to the credentials list', () => {
+    memberService.find.withArgs('memberId').and.returnValue(of({ salesforceId: 'memberId', isConsortiumLead: true }))
+    createComponent()
+
+    expect(router.navigate).toHaveBeenCalledWith(['/api-credentials', 'memberId'])
+  })
+
   it('should show an error when the organisation details cannot be loaded', () => {
     memberService.find.withArgs('memberId').and.returnValue(throwError(() => new Error('failed')))
     createComponent()

@@ -158,8 +158,17 @@ describe('ManageApiCredentialsComponent', () => {
     expect(applyAffiliationManagerButton()).toBeNull()
   })
 
-  it('should hide the Affiliation Manager button for a consortium lead', () => {
-    memberService.find.and.returnValue(of({ salesforceId: 'memberId', parentSalesforceId: 'memberId', isConsortiumLead: true }))
+  it('should show the Affiliation Manager button for a consortium lead that is a member of its own consortium', () => {
+    memberService.find.and.returnValue(
+      of({ salesforceId: 'memberId', parentSalesforceId: 'memberId', isConsortiumLead: true })
+    )
+    recreate()
+
+    expect(applyAffiliationManagerButton()).not.toBeNull()
+  })
+
+  it('should hide the Affiliation Manager button for a consortium lead outside its own consortium', () => {
+    memberService.find.and.returnValue(of({ salesforceId: 'memberId', isConsortiumLead: true }))
     recreate()
 
     expect(applyAffiliationManagerButton()).toBeNull()
