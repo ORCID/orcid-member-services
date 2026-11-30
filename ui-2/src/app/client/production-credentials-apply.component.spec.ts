@@ -171,4 +171,34 @@ describe('ProductionCredentialsApplyComponent', () => {
     expect(alertService.broadcast).toHaveBeenCalledWith(AlertType.TOAST, AlertMessage.API_CREDENTIAL_APPLICATION_ERROR)
     expect(router.navigate).not.toHaveBeenCalled()
   })
+
+  it('should not show intro paragraphs under the section and question headings', () => {
+    const text = fixture.nativeElement.textContent as string
+
+    expect(text).not.toContain('Provide a few details about your integration')
+    expect(text).not.toContain('What type of system integration are these credentials for?')
+    expect(text).not.toContain('Let us know whether users will authenticate')
+    expect(text).not.toContain('Provide the details that will identify your client integration.')
+  })
+
+  it('should show the CSP list link on its own line with an external link icon', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.csp-list-link')
+
+    expect(link.textContent?.trim()).toBe('View ORCID Certified Service Providers')
+    expect(link.href).toBe(
+      'https://info.orcid.org/vendors-and-service-providers/orcid-certified-service-providers-list/'
+    )
+    expect(link.target).toBe('_blank')
+    expect(link.closest('.form-check')).toBeNull()
+    expect(link.querySelector('fa-icon')).not.toBeNull()
+  })
+
+  it('should show supporting copy under the display name label', () => {
+    const help: HTMLElement = fixture.nativeElement.querySelector('#field_displayName_help')
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#field_displayName')
+
+    expect(help.textContent).toContain('Useful integration display names are short, simple and descriptive.')
+    expect(input.getAttribute('aria-describedby')).toBe('field_displayName_help')
+    expect(help.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
 })
