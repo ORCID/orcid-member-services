@@ -105,7 +105,7 @@ public class MemberValidator {
         if (member.getApiAccessLevel() != null) {
             if (!Member.API_ACCESS_LEVEL_BASIC.equals(member.getApiAccessLevel()) &&
                     !Member.API_ACCESS_LEVEL_PREMIUM.equals(member.getApiAccessLevel()) &&
-                    !Member.API_ACCESS_LEVEL_UNKNOWN.equals(member.getApiAccessLevel())) {
+                    !Member.API_ACCESS_LEVEL_NONE.equals(member.getApiAccessLevel())) {
                 errors.add(getError("invalidMemberApiAccessLevel", langKey));
             }
         }

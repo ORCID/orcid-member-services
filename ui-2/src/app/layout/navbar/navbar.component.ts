@@ -18,7 +18,7 @@ import {
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap'
 import { NgbDropdown, NgbDropdownMenu, NgbDropdownToggle } from '@ng-bootstrap/ng-bootstrap/dropdown'
 import { OidcSecurityService } from 'angular-auth-oidc-client'
-import { IMember } from 'src/app/member/model/member.model'
+import { IMember, MembershipType } from 'src/app/member/model/member.model'
 import { MemberService } from 'src/app/member/service/member.service'
 import { FeatureToggleService } from 'src/app/shared/service/feature-toggle.service'
 import { AlertMessage, AlertType } from 'src/app/app.constants'
@@ -130,7 +130,9 @@ export class NavbarComponent {
             this.consortiumMember.set(res.parentSalesforceId != null)
 
             console.log('Member data:', res)
-            this.memberCanManageApiCreds.set(!res.superadminEnabled)
+            this.memberCanManageApiCreds.set(
+              !res.superadminEnabled && res.apiAccessLevel !== MembershipType.NONE
+            )
           }
         },
         error: (err) => console.error('Member fetch failed', err),
