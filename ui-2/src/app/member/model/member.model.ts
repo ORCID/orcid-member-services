@@ -1,5 +1,12 @@
 import { Moment } from 'moment'
 
+export const MembershipType = {
+  BASIC: 'basic',
+  PREMIUM: 'premium',
+  NONE: 'none',
+} as const
+export type MembershipType = (typeof MembershipType)[keyof typeof MembershipType]
+
 export interface IMember {
   id?: string
   clientId?: string
