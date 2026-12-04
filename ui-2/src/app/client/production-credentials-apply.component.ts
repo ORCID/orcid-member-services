@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router'
 import { FaIconComponent } from '@fortawesome/angular-fontawesome'
-import { faBan, faSave } from '@fortawesome/free-solid-svg-icons'
+import { faArrowUpRightFromSquare, faBan, faSave } from '@fortawesome/free-solid-svg-icons'
 import { AlertMessage, AlertType } from '../app.constants'
 import { AlertService } from '../shared/service/alert.service'
 import { CLIENT_DESCRIPTION_MAX_LENGTH } from './model/client'
@@ -15,7 +15,6 @@ import { redirectUriListValidator, websiteUrlValidator } from './validators/url.
 interface IntegrationTypeOption {
   value: string
   label: string
-  helpLink?: string
 }
 
 @Component({
@@ -41,6 +40,10 @@ export class ProductionCredentialsApplyComponent {
 
   protected faBan = faBan
   protected faSave = faSave
+  protected faArrowUpRightFromSquare = faArrowUpRightFromSquare
+
+  protected readonly cspListUrl =
+    'https://info.orcid.org/vendors-and-service-providers/orcid-certified-service-providers-list/'
 
   private collectionRoute(): string[] {
     const memberId = this.activatedRoute.parent?.snapshot.paramMap.get('memberId')
@@ -64,7 +67,6 @@ export class ProductionCredentialsApplyComponent {
     {
       value: 'CSP',
       label: $localize`:@@apiCredentials.apply.integrationType.csp.string:Integration for an ORCID Certified Service Provider (CSP)`,
-      helpLink: 'https://info.orcid.org/vendors-and-service-providers/orcid-certified-service-providers-list/',
     },
   ]
 
