@@ -3,8 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router'
 import { FaIconComponent } from '@fortawesome/angular-fontawesome'
-import { faBan, faEnvelope, faInfoCircle } from '@fortawesome/free-solid-svg-icons'
-import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap'
+import { faBan, faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons'
 import { EMPTY, switchMap } from 'rxjs'
 import { AccountService } from '../account'
 import { AlertMessage, AlertType } from '../app.constants'
@@ -21,7 +20,7 @@ type LookedUpField = 'organizationName' | 'consortiumLeadName' | 'institutionHom
   selector: 'app-affiliation-manager-credentials-apply',
   templateUrl: './affiliation-manager-credentials-apply.component.html',
   styleUrls: ['./affiliation-manager-credentials-apply.component.scss'],
-  imports: [ReactiveFormsModule, FaIconComponent, NgbTooltip],
+  imports: [ReactiveFormsModule, FaIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AffiliationManagerCredentialsApplyComponent implements OnInit {
@@ -36,7 +35,7 @@ export class AffiliationManagerCredentialsApplyComponent implements OnInit {
 
   protected faBan = faBan
   protected faEnvelope = faEnvelope
-  protected faInfoCircle = faInfoCircle
+  protected faLock = faLock
 
   protected isSaving = signal(false)
 
