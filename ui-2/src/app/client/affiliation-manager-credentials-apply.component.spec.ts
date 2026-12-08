@@ -100,6 +100,34 @@ describe('AffiliationManagerCredentialsApplyComponent', () => {
     expect(isReadOnly('#field_requesterEmail')).toBeTrue()
   })
 
+  it('should show the consortium details as locked read-only fields', () => {
+    createComponent()
+
+    expect(isReadOnly('#field_consortiumMember')).toBeTrue()
+    expect(valueOf('#field_consortiumMember')).toBe('Yes')
+    const lockedGroups = fixture.nativeElement.querySelectorAll('.locked-field')
+    expect(lockedGroups.length).toBe(2)
+    expect(fixture.nativeElement.querySelector('label[for="field_consortiumLeadName"] .required-marker')).toBeNull()
+  })
+
+  it('should link the notes helper text to the textarea for screen readers', () => {
+    createComponent()
+
+    const textarea = fixture.nativeElement.querySelector('#field_notes')
+    expect(fixture.nativeElement.querySelector(`#${textarea.getAttribute('aria-describedby')}`).textContent).toContain(
+      'Add any additional information'
+    )
+  })
+
+  it('should unlock the consortium lead name and mark it required when the lookup fails', () => {
+    memberService.find.withArgs('memberId').and.returnValue(throwError(() => new Error('failed')))
+    createComponent()
+    fixture.detectChanges()
+
+    expect(fixture.nativeElement.querySelectorAll('.locked-field').length).toBe(1)
+    expect(fixture.nativeElement.querySelector('label[for="field_consortiumLeadName"] .required-marker')).not.toBeNull()
+  })
+
   it('should let the member fill in the homepage when none is on file', () => {
     memberService.getMemberData.and.returnValue(of(null))
     createComponent()
