@@ -60,11 +60,10 @@ public class ApiCredentialsService {
 
         if (member.getParentSalesforceId() != null) {
             Member consortiumLead = memberService.getMember(member.getParentSalesforceId()).orElseThrow();
-            User clOrgOwner = userService.getUsersByMemberId(consortiumLead.getId()).stream()
-                    .filter(u -> Boolean.TRUE.equals(u.getMainContact()))
-                    .findFirst()
-                    .orElse(null);
-            application.setConsortiumLeadEmail(clOrgOwner.getEmail());
+            MemberContact supportContact = salesforceService.getSupportContact(consortiumLead.getSalesforceId());
+            if (supportContact != null) {
+                application.setConsortiumLeadEmail(supportContact.getEmail());
+            }
         }
 
         application.setRequestedByName(user.getFirstName() + " " + user.getLastName());
