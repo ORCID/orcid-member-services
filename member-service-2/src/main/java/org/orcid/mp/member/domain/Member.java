@@ -18,7 +18,7 @@ public class Member implements Serializable {
 
     public static final String API_ACCESS_LEVEL_PREMIUM = "premium";
 
-    public static final String API_ACCESS_LEVEL_UNKNOWN = "unkown";
+    public static final String API_ACCESS_LEVEL_NONE = "none";
 
     @Id
     private String id;
