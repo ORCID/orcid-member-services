@@ -157,23 +157,22 @@ class ApiCredentialsServiceTest {
         loggedInUser.setFirstName("Jane");
         loggedInUser.setLastName("Doe");
         loggedInUser.setEmail("jane.doe@orcid.org");
+        loggedInUser.setMemberId("m-id");
         when(userService.getLoggedInUser()).thenReturn(loggedInUser);
 
         Member member = new Member();
         member.setClientName("Test Member");
         member.setParentSalesforceId("sf-id");
-        when(memberService.getMember(loggedInUser.getMemberId())).thenReturn(Optional.of(member));
+        when(memberService.getMember("m-id")).thenReturn(Optional.of(member));
 
         Member cl = new Member();
         cl.setId("1");
         cl.setSalesforceId("sf-id");
         when(memberService.getMember(eq("sf-id"))).thenReturn(Optional.of(cl));
 
-        User clMainContact = new User();
-        clMainContact.setMainContact(true);
-        clMainContact.setMemberId("1");
-        clMainContact.setEmail("clMainContact@orcid.org");
-        when(userService.getUsersByMemberId(eq("1"))).thenReturn(List.of(clMainContact));
+        MemberContact supportContact = new MemberContact();
+        supportContact.setEmail("clSupportContact@orcid.org");
+        when(salesforceService.getSupportContact("sf-id")).thenReturn(supportContact);
 
         ProductionCredentialsApplication application = new ProductionCredentialsApplication();
 
@@ -184,7 +183,7 @@ class ApiCredentialsServiceTest {
         assertThat(application.getRequestedByName()).isEqualTo("Jane Doe");
         assertThat(application.getRequestedByEmail()).isEqualTo("jane.doe@orcid.org");
         assertThat(application.getOrgName()).isEqualTo("Test Member");
-        assertThat(application.getConsortiumLeadEmail()).isEqualTo("clMainContact@orcid.org");
+        assertThat(application.getConsortiumLeadEmail()).isEqualTo("clSupportContact@orcid.org");
         verify(userService).getLoggedInUser();
         verify(mailService).sendApplyForProdCredsEmail(application);
     }

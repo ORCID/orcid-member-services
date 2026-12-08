@@ -28,6 +28,8 @@ public class SalesforceService {
     static final String MAIN_CONTACT_ROLE = "Main relationship contact (OFFICIAL)";
 
     static final String TECHNICAL_CONTACT_ROLE = "Technical contact";
+    
+    static final String SUPPORT_CONTACT_ROLE = "Support contact";
 
     static final String SALESFORCE_SYNC_USERNAME = "salesforce-sync";
 
@@ -247,6 +249,17 @@ public class SalesforceService {
         if (memberContacts != null && memberContacts.getRecords() != null) {
             return memberContacts.getRecords().stream()
                     .filter(contact -> MAIN_CONTACT_ROLE.equals(contact.getRole()))
+                    .findFirst()
+                    .orElse(null);
+        }
+        return null;
+    }
+
+    public MemberContact getSupportContact(String id) {
+        MemberContacts memberContacts = getMemberContacts(id);
+        if (memberContacts != null && memberContacts.getRecords() != null) {
+            return memberContacts.getRecords().stream()
+                    .filter(contact -> SUPPORT_CONTACT_ROLE.equals(contact.getRole()))
                     .findFirst()
                     .orElse(null);
         }
