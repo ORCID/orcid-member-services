@@ -14,8 +14,6 @@ import java.util.stream.Collectors;
 import net.glxn.qrgen.QRCode;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.jboss.aerogear.security.otp.Totp;
-import org.jboss.aerogear.security.otp.api.Base32;
 import org.orcid.mp.user.client.MemberServiceClient;
 import org.orcid.mp.user.config.Constants;
 import org.orcid.mp.user.config.togglz.PortalFeatures;
@@ -30,6 +28,7 @@ import org.orcid.mp.user.pojo.MfaSetup;
 import org.orcid.mp.user.security.AuthoritiesConstants;
 import org.orcid.mp.user.security.EncryptUtil;
 import org.orcid.mp.user.security.SecurityUtil;
+import org.orcid.mp.user.security.TotpUtil;
 import org.orcid.mp.user.util.RandomUtil;
 import org.orcid.mp.user.validation.UserValidation;
 import org.orcid.mp.user.validation.UserValidator;
@@ -544,8 +543,8 @@ public class UserService {
     }
 
     public MfaSetup getMfaSetup() {
-        String secret = Base32.random();
-        String qrCode = String.format("otpauth://totp/%s?secret=%s&issuer=%s", SecurityUtil.getCurrentUserLogin().get(), secret, MFA_QR_CODE_ACCOUNT_NAME);
+        String secret = TotpUtil.generateSecret();
+        String qrCode = TotpUtil.buildOtpAuthUri(MFA_QR_CODE_ACCOUNT_NAME, SecurityUtil.getCurrentUserLogin().get(), secret);
         MfaSetup mfaSetup = new MfaSetup();
         mfaSetup.setSecret(secret);
         mfaSetup.setQrCode(QRCode.from(qrCode).withSize(250, 250).stream().toByteArray());
@@ -598,8 +597,7 @@ public class UserService {
             throw new MfaAuthenticationFailureException("Invalid OTP");
         }
 
-        Totp totp = new Totp(secret);
-        if (!totp.verify(otp)) {
+        if (!TotpUtil.verify(secret, otp)) {
             throw new MfaAuthenticationFailureException("Invalid OTP");
         }
     }

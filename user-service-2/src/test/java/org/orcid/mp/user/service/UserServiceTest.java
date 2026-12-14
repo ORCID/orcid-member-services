@@ -1,7 +1,5 @@
 package org.orcid.mp.user.service;
 
-import org.jboss.aerogear.security.otp.Totp;
-import org.jboss.aerogear.security.otp.api.Base32;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,6 +20,7 @@ import org.orcid.mp.user.pojo.MfaSetup;
 import org.orcid.mp.user.security.AuthoritiesConstants;
 import org.orcid.mp.user.security.EncryptUtil;
 import org.orcid.mp.user.security.MockSecurityContext;
+import org.orcid.mp.user.security.TotpUtil;
 import org.orcid.mp.user.validation.UserValidation;
 import org.orcid.mp.user.validation.UserValidator;
 import org.springframework.data.domain.Page;
@@ -629,9 +628,8 @@ public class UserServiceTest {
 
     @Test
     public void testValidateOtp() {
-        String secret = Base32.random();
-        Totp totp = new Totp(secret);
-        String code = totp.now();
+        String secret = TotpUtil.generateSecret();
+        String code = TotpUtil.generateCode(secret, Instant.now());
         userService.validateOtp(code, secret);
 
         Assertions.assertThrows(MfaAuthenticationFailureException.class, () -> {
@@ -639,7 +637,7 @@ public class UserServiceTest {
         });
 
         Assertions.assertThrows(MfaAuthenticationFailureException.class, () -> {
-            userService.validateOtp("123456", secret);
+            userService.validateOtp(codeNotValidNow(secret), secret);
         });
     }
 
@@ -688,20 +686,19 @@ public class UserServiceTest {
         });
 
         MfaSetup mfaSetup = new MfaSetup();
-        String secret = Base32.random();
+        String secret = TotpUtil.generateSecret();
         mfaSetup.setSecret(secret);
         mfaSetup.setOtp("non-numerical-code");
         Assertions.assertThrows(MfaAuthenticationFailureException.class, () -> {
             userService.enableMfa(mfaSetup);
         });
 
-        mfaSetup.setOtp("123456");
+        mfaSetup.setOtp(codeNotValidNow(secret));
         Assertions.assertThrows(MfaAuthenticationFailureException.class, () -> {
             userService.enableMfa(mfaSetup);
         });
 
-        Totp totp = new Totp(secret);
-        String code = totp.now();
+        String code = TotpUtil.generateCode(secret, Instant.now());
         mfaSetup.setOtp(code);
 
         List<String> backupCodes = userService.enableMfa(mfaSetup);
@@ -887,5 +884,19 @@ public class UserServiceTest {
         user.setMemberId("some-memberId");
         user.setMainContact(true);
         return Optional.of(user);
+    }
+
+    // a six digit code that matches none of the steps a verification started now could accept, even across a step boundary
+    private String codeNotValidNow(String secret) {
+        Instant now = Instant.now();
+        Set<String> nearby = new HashSet<>();
+        for (int seconds = -60; seconds <= 60; seconds += 30) {
+            nearby.add(TotpUtil.generateCode(secret, now.plusSeconds(seconds)));
+        }
+        int candidate = 123456;
+        while (nearby.contains(String.valueOf(candidate))) {
+            candidate++;
+        }
+        return String.valueOf(candidate);
     }
 }
