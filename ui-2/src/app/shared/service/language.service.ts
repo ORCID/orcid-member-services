@@ -1,3 +1,4 @@
+import { PlatformLocation } from '@angular/common'
 import { Injectable, inject } from '@angular/core'
 import { Observable, of } from 'rxjs'
 import { WindowLocationService } from './window-location.service'
@@ -5,6 +6,7 @@ import { WindowLocationService } from './window-location.service'
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private windowLocationService = inject(WindowLocationService)
+  private platformLocation = inject(PlatformLocation)
 
   private languages: { [langCode: string]: { name: string } } = {
     en: { name: 'English' },
@@ -25,29 +27,32 @@ export class LanguageService {
   }
 
   updateLanguageCodeInUrl(langCode: string) {
-    if (!this.windowLocationService.getWindowLocationOrigin().includes('localhost')) {
-      const currentLang = this.getLanguageCodeFromUrl()
-      if (currentLang == langCode) {
-        // current locale is correct
-        return
-      }
+    const baseHref = this.platformLocation.getBaseHrefFromDOM()
+    if (!Object.keys(this.languages).some((language) => baseHref === '/' + language + '/')) {
+      return
+    }
 
-      // something has to be done
-      if (currentLang == null) {
-        // add langCode to url
-        this.windowLocationService.updateWindowLocation(
-          this.windowLocationService.getWindowLocationOrigin() +
-            '/' +
-            langCode +
-            this.windowLocationService.getWindowLocationPathname()
-        )
-      } else {
-        // remove current lang code and replace with users lang
-        this.windowLocationService.updateWindowLocation(
-          this.windowLocationService.getWindowLocationOrigin() +
-            this.windowLocationService.getWindowLocationPathname().replace(currentLang, langCode)
-        )
-      }
+    const currentLang = this.getLanguageCodeFromUrl()
+    if (currentLang == langCode) {
+      // current locale is correct
+      return
+    }
+
+    // something has to be done
+    if (currentLang == null) {
+      // add langCode to url
+      this.windowLocationService.updateWindowLocation(
+        this.windowLocationService.getWindowLocationOrigin() +
+          '/' +
+          langCode +
+          this.windowLocationService.getWindowLocationPathname()
+      )
+    } else {
+      // remove current lang code and replace with users lang
+      this.windowLocationService.updateWindowLocation(
+        this.windowLocationService.getWindowLocationOrigin() +
+          this.windowLocationService.getWindowLocationPathname().replace(currentLang, langCode)
+      )
     }
   }
 
