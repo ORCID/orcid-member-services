@@ -24,7 +24,7 @@ public class UserService {
 
     public User getLoggedInUser() {
         String login = SecurityUtils.getCurrentUserLogin().get();
-        LOG.info("Logged in user is {}", login);
+        LOG.debug("Logged in user is {}", login);
         return userServiceClient.getUser(login);
     }
 
