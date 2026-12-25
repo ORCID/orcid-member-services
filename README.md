@@ -50,6 +50,8 @@ npm install
 npm run start          # http://localhost:4200
 ```
 
+The UI dev server builds English only and skips language URL switching because its base href is `/`. Docker builds all supported languages with locale-specific base hrefs (for example `/en/`), so language switching works there even on localhost.
+
 ## Testing
 
 - Java: `cd <service>-2 ; ./mvnw test`
