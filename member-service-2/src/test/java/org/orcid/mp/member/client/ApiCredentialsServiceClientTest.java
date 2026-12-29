@@ -319,6 +319,54 @@ class ApiCredentialsServiceClientTest {
         mockServer.verify();
     }
 
+    @Test
+    void enableClientsForMember_ShouldPostToEnableEndpoint() {
+        setMockAccessToken("active-token");
+
+        mockServer.expect(ExpectedCount.once(), requestTo("http://localhost:8080/api/client-details/member-1/enable"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header("Authorization", "Bearer active-token"))
+                .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
+
+        client.enableClientsForMember("member-1");
+        mockServer.verify();
+    }
+
+    @Test
+    void disableClientsForMember_ShouldPostToDisableEndpointWithDeactivatedBy() {
+        setMockAccessToken("active-token");
+
+        mockServer.expect(ExpectedCount.once(), requestTo("http://localhost:8080/api/client-details/member-1/disable?deactivatedBy=salesforce-sync"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header("Authorization", "Bearer active-token"))
+                .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
+
+        client.disableClientsForMember("member-1", "salesforce-sync");
+        mockServer.verify();
+    }
+
+    @Test
+    void disableClientsForMember_On404_ShouldNotThrow() {
+        setMockAccessToken("active-token");
+
+        mockServer.expect(ExpectedCount.once(), requestTo("http://localhost:8080/api/client-details/member-1/disable?deactivatedBy=salesforce-sync"))
+                .andRespond(withStatus(HttpStatus.NOT_FOUND));
+
+        assertDoesNotThrow(() -> client.disableClientsForMember("member-1", "salesforce-sync"));
+        mockServer.verify();
+    }
+
+    @Test
+    void enableClientsForMember_On500_ShouldPropagate() {
+        setMockAccessToken("active-token");
+
+        mockServer.expect(ExpectedCount.once(), requestTo("http://localhost:8080/api/client-details/member-1/enable"))
+                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
+
+        assertThrows(RestClientResponseException.class, () -> client.enableClientsForMember("member-1"));
+        mockServer.verify();
+    }
+
     // Helper to inject a token directly, avoiding the token-fetch flow for isolated tests
     private void setMockAccessToken(String tokenValue) {
         @SuppressWarnings("unchecked")

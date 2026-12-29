@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.orcid.mp.member.client.ApiCredentialsServiceClient;
 import org.orcid.mp.member.client.SalesforceClient;
 import org.orcid.mp.member.domain.Member;
 import org.orcid.mp.member.domain.User;
@@ -52,12 +53,15 @@ public class SalesforceService {
     @Autowired
     private MemberService memberService;
 
-    public SalesforceService(MemberService memberService, UserService userService, MailService mailService, SalesforceClient salesforceClient, ObjectMapper objectMapper) {
+    private ApiCredentialsServiceClient apiCredentialsServiceClient;
+
+    public SalesforceService(MemberService memberService, UserService userService, MailService mailService, SalesforceClient salesforceClient, ObjectMapper objectMapper, ApiCredentialsServiceClient apiCredentialsServiceClient) {
         this.salesforceClient = salesforceClient;
         this.objectMapper = objectMapper;
         this.userService = userService;
         this.mailService = mailService;
         this.memberService = memberService;
+        this.apiCredentialsServiceClient = apiCredentialsServiceClient;
     }
 
     public void processMemberContact(MemberContactUpdate memberContactUpdate, String salesforceId) {
@@ -338,13 +342,20 @@ public class SalesforceService {
         updateMemberStatus(member, salesforceMemberData);
     }
 
+    // api clients are updated first so that if that fails the member status is left as it was and the next sync retries
     private void updateMemberStatus(Member member, MemberDetails salesforceMemberData) {
-        if (salesforceMemberData.isActiveMember() && !member.isActive()) {
-            LOG.info("Activating member {}", member.getSalesforceId());
-            memberService.activateMember(member.getId());
-        } else if (!salesforceMemberData.isActiveMember() && member.isActive()) {
-            LOG.info("Deactivating member {}", member.getSalesforceId());
-            memberService.deactivateMember(member.getId());
+        try {
+            if (salesforceMemberData.isActiveMember() && !member.isActive()) {
+                LOG.info("Activating member {}", member.getSalesforceId());
+                apiCredentialsServiceClient.enableClientsForMember(member.getId());
+                memberService.activateMember(member.getId());
+            } else if (!salesforceMemberData.isActiveMember() && member.isActive()) {
+                LOG.info("Deactivating member {}", member.getSalesforceId());
+                apiCredentialsServiceClient.disableClientsForMember(member.getId(), SALESFORCE_SYNC_USERNAME);
+                memberService.deactivateMember(member.getId());
+            }
+        } catch (Exception e) {
+            LOG.warn("Failed to update status of member {}, will retry on next sync", member.getSalesforceId(), e);
         }
     }
 
