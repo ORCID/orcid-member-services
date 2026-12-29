@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.*;
+import org.orcid.mp.member.client.ApiCredentialsServiceClient;
 import org.orcid.mp.member.client.SalesforceClient;
 import org.orcid.mp.member.domain.Member;
 import org.orcid.mp.member.domain.User;
@@ -46,6 +47,9 @@ public class SalesforceServiceTest {
     @Mock
     private MemberService memberService;
 
+    @Mock
+    private ApiCredentialsServiceClient apiCredentialsServiceClient;
+
     @Captor
     private ArgumentCaptor<Member> salesforceUpdateCaptor;
 
@@ -59,7 +63,7 @@ public class SalesforceServiceTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.initMocks(this);
-        salesforceService = new SalesforceService(memberService, userService, mailService, salesforceClient, objectMapper);
+        salesforceService = new SalesforceService(memberService, userService, mailService, salesforceClient, objectMapper, apiCredentialsServiceClient);
         SecurityContextHolder.setContext(new MockSecurityContext("me"));
         Mockito.when(userService.getLoggedInUser()).thenReturn(getUser());
     }
@@ -348,11 +352,11 @@ public class SalesforceServiceTest {
         when(salesforceClient.getConsortium(anyString())).thenReturn("{}");
         doAnswer(invocation -> invocation.getArgument(0)).when(memberService).updateMember(Mockito.any(), anyString());
         when(salesforceClient.getMemberContacts(anyString())).thenReturn("{}");
-        when(memberService.getMember(Mockito.eq("0011000001XYZ01"))).thenReturn(Optional.of(getMember("0011000001XYZ01", false)));
+        when(memberService.getMember(Mockito.eq("0011000001XYZ01"))).thenReturn(Optional.of(getMember("0011000001XYZ01", "64a1f3c27b9e4d0012c8a501", false)));
         when(memberService.getMember(Mockito.eq("0011000002XYZ02"))).thenReturn(Optional.of(getMember("0011000002XYZ02", true)));
         when(memberService.getMember(Mockito.eq("0011000003XYZ03"))).thenReturn(Optional.of(getMember("0011000003XYZ03", true)));
-        when(memberService.getMember(Mockito.eq("0011000004XYZ04"))).thenReturn(Optional.of(getMember("0011000004XYZ04", true)));
-        when(memberService.getMember(Mockito.eq("0011000005XYZ05"))).thenReturn(Optional.of(getMember("0011000005XYZ05", false)));
+        when(memberService.getMember(Mockito.eq("0011000004XYZ04"))).thenReturn(Optional.of(getMember("0011000004XYZ04", "64a1f3c27b9e4d0012c8a504", true)));
+        when(memberService.getMember(Mockito.eq("0011000005XYZ05"))).thenReturn(Optional.of(getMember("0011000005XYZ05", "64a1f3c27b9e4d0012c8a505", false)));
 
         salesforceService.syncMembers();
 
@@ -382,6 +386,36 @@ public class SalesforceServiceTest {
 
         verify(memberService, times(2)).activateMember(anyString());
         verify(memberService, times(1)).deactivateMember(anyString());
+        verify(memberService).activateMember("64a1f3c27b9e4d0012c8a501");
+        verify(memberService).activateMember("64a1f3c27b9e4d0012c8a505");
+        verify(memberService).deactivateMember("64a1f3c27b9e4d0012c8a504");
+
+        verify(apiCredentialsServiceClient).enableClientsForMember("64a1f3c27b9e4d0012c8a501");
+        verify(apiCredentialsServiceClient).enableClientsForMember("64a1f3c27b9e4d0012c8a505");
+        verify(apiCredentialsServiceClient).disableClientsForMember("64a1f3c27b9e4d0012c8a504", SalesforceService.SALESFORCE_SYNC_USERNAME);
+        verifyNoMoreInteractions(apiCredentialsServiceClient);
+    }
+
+    @Test
+    void testSyncMembers_apiCredentialsFailureLeavesMemberStatusUnchanged() throws IOException {
+        when(salesforceClient.getMembers()).thenReturn(getFileContent("src/test/resources/salesforce/members.json"));
+        when(salesforceClient.getConsortium(anyString())).thenReturn("{}");
+        when(salesforceClient.getConsortium(eq("0011000001XYZ01"))).thenReturn(getFileContent("src/test/resources/salesforce/consortium.json"));
+        when(salesforceClient.getMemberDetails(eq("0011000001XYZ01"))).thenReturn(getFileContent("src/test/resources/salesforce/consortiumLead.json"));
+        doAnswer(invocation -> invocation.getArgument(0)).when(memberService).updateMember(Mockito.any(), anyString());
+        when(salesforceClient.getMemberContacts(anyString())).thenReturn("{}");
+        when(memberService.getMember(Mockito.eq("0011000001XYZ01"))).thenReturn(Optional.of(getMember("0011000001XYZ01", "64a1f3c27b9e4d0012c8a501", false)));
+        when(memberService.getMember(Mockito.eq("0011000004XYZ04"))).thenReturn(Optional.of(getMember("0011000004XYZ04", "64a1f3c27b9e4d0012c8a504", true)));
+        doThrow(new RuntimeException("api credentials service unavailable")).when(apiCredentialsServiceClient).enableClientsForMember(anyString());
+        doThrow(new RuntimeException("api credentials service unavailable")).when(apiCredentialsServiceClient).disableClientsForMember(anyString(), anyString());
+
+        salesforceService.syncMembers();
+
+        verify(apiCredentialsServiceClient).enableClientsForMember("64a1f3c27b9e4d0012c8a501");
+        verify(apiCredentialsServiceClient).disableClientsForMember("64a1f3c27b9e4d0012c8a504", SalesforceService.SALESFORCE_SYNC_USERNAME);
+        verify(memberService, never()).activateMember(anyString());
+        verify(memberService, never()).deactivateMember(anyString());
+        verify(memberService).addParent(eq("some-consortium-member-id"), eq("0011000001XYZ01"), anyString());
     }
 
     @Test
@@ -585,9 +619,13 @@ public class SalesforceServiceTest {
     }
 
     private Member getMember(String salesforceId, boolean active) {
+        return getMember(salesforceId, salesforceId, active);
+    }
+
+    private Member getMember(String salesforceId, String id, boolean active) {
         Member member = new Member();
         member.setSalesforceId(salesforceId);
-        member.setId(salesforceId); // just so not null
+        member.setId(id);
         member.setActive(active);
         return member;
     }

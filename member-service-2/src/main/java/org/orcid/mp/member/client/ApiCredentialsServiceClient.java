@@ -101,6 +101,27 @@ public class ApiCredentialsServiceClient {
         }
     }
 
+    public void enableClientsForMember(String memberId) {
+        changeClientsStatus(memberId, apiBaseUrl + "/client-details/{memberId}/enable", memberId);
+    }
+
+    public void disableClientsForMember(String memberId, String deactivatedBy) {
+        changeClientsStatus(memberId, apiBaseUrl + "/client-details/{memberId}/disable?deactivatedBy={deactivatedBy}", memberId, deactivatedBy);
+    }
+
+    private void changeClientsStatus(String memberId, String uriTemplate, Object... uriVariables) {
+        try {
+            request(() -> restClient.post()
+                    .uri(uriTemplate, uriVariables)
+                    .headers(headers -> headers.setBearerAuth(accessToken.get()))
+                    .retrieve()
+                    .toBodilessEntity());
+        } catch (HttpClientErrorException.NotFound e) {
+            // upstream answers 404 when the member has no clients
+            LOG.debug("No api clients found for member {}", memberId);
+        }
+    }
+
     private List<String> extractErrors(String body) {
         List<String> errors = new ArrayList<>();
         try {
